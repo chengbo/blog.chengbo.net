@@ -3,7 +3,7 @@ body {
     background-color: #ffffff;
     color: #596364; /* darker color */
     font-size: 15px;
-    font-weight: 100;
+    font-weight: 400;
     line-height: 1.6em;
     margin: 0;
     padding: 0;
@@ -42,7 +42,7 @@ body {
   dt,
   dd {
     font-size: 17px;
-    font-weight: 100;
+    font-weight: 400;
     line-height: 28px;
   }
   dt {

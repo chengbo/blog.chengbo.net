@@ -10,12 +10,13 @@ ENV LETSENCRYPT_EMAIL=chengbo1983@gmail.com
 
 RUN mkdir -p /var/lib/nginx/cache
 
-RUN pip3 install uwsgi
-RUN pip3 install Flask==2.3.3
-RUN pip3 install Markdown==3.4.4
-RUN pip3 install PyYAML==6.0.1
-RUN pip3 install beautifulsoup4==4.12.2
-RUN pip3 install Pillow==10.0.0
+RUN pip3 install --break-system-packages \
+    uwsgi \
+    Flask==2.3.3 \
+    Markdown==3.4.4 \
+    PyYAML==6.0.1 \
+    beautifulsoup4==4.12.2 \
+    Pillow==10.0.0
 
 COPY . /app
 COPY nginx.conf /etc/nginx/conf.d/default.conf

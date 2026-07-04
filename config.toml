@@ -1,4 +1,12 @@
 title = "Inspiration from life"
-baseurl = "http://blog.chengbo.net"
+baseurl = "https://blog.chengbo.net"
 uglyurls = true
 Paginate = 10
+hash_assets = true
+minify_html = true
+minify_css = true
+minify_js = true
+optimize_images = true
+generate_webp = true
+precompress_gzip = true
+precompress_brotli = true

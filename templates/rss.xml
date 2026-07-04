@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ config['SITE_TITLE'] }}</title>
+    <link>{{ config['BASE_URL'] }}</link>
+    <description>{{ config['SITE_TITLE'] }}</description>
+    <atom:link href="{{ config['BASE_URL'] }}/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>en-us</language>
+    {% if posts %}<lastBuildDate>{{ posts[0].date.strftime('%a, %d %b %Y %H:%M:%S +0000') }}</lastBuildDate>{% endif %}
+    {% for post in posts %}
+    <item>
+      <title>{{ post.title }}</title>
+      <link>{{ config['BASE_URL'] }}{{ post.permalink }}</link>
+      <guid isPermaLink="true">{{ config['BASE_URL'] }}{{ post.permalink }}</guid>
+      <pubDate>{{ post.date.strftime('%a, %d %b %Y %H:%M:%S +0000') }}</pubDate>
+      <description>{{ post.excerpt_text }}</description>
+      {% if post.body_html %}<content:encoded><![CDATA[{{ post.body_html | safe }}]]></content:encoded>{% endif %}
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

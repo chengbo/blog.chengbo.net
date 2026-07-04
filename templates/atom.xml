@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ config['SITE_TITLE'] }}</title>
+  <link href="{{ config['BASE_URL'] }}" rel="alternate"/>
+  <link href="{{ config['BASE_URL'] }}/atom.xml" rel="self" type="application/atom+xml"/>
+  <id>{{ config['BASE_URL'] }}/</id>
+  <author><name>{{ config['SITE_TITLE'] }}</name></author>
+  {% if posts %}<updated>{{ posts[0].date.strftime('%Y-%m-%dT%H:%M:%SZ') }}</updated>{% endif %}
+  {% for post in posts %}
+  <entry>
+    <title>{{ post.title }}</title>
+    <link href="{{ config['BASE_URL'] }}{{ post.permalink }}" rel="alternate"/>
+    <id>{{ config['BASE_URL'] }}{{ post.permalink }}</id>
+    <published>{{ post.date.strftime('%Y-%m-%dT%H:%M:%SZ') }}</published>
+    <updated>{{ post.date.strftime('%Y-%m-%dT%H:%M:%SZ') }}</updated>
+    <summary>{{ post.excerpt_text }}</summary>
+    {% if post.body_html %}<content type="html"><![CDATA[{{ post.body_html | safe }}]]></content>{% endif %}
+    {% if post.author %}<author><name>{{ post.author }}</name></author>{% endif %}
+  </entry>
+  {% endfor %}
+</feed>

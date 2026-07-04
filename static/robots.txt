@@ -1,4 +1,7 @@
 User-agent: *
 Disallow:
 Noindex: /tag/*
+Noindex: /category/*
+Noindex: /archive/*
 Noindex: /page/*
+Sitemap: https://blog.chengbo.net/sitemap.xml

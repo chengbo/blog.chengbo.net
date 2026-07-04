@@ -8,6 +8,9 @@
 
   {% block head %}{% endblock %}
 
+  <link rel="alternate" type="application/rss+xml" title="{{ config['SITE_TITLE'] }} RSS" href="/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ config['SITE_TITLE'] }} Atom" href="/atom.xml">
+
   <meta name="apple-mobile-web-app-title" content="{{ config['SITE_TITLE'] }}">
 
   {% include 'google-analytics.html' %}

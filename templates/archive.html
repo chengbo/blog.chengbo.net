@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block head %}
+<title>Archive: {{ archive_label }} - {{ config['SITE_TITLE'] }}</title>
+<link rel="canonical" href="{{ canonical_url }}">
+<meta name="robots" content="noindex,follow">
+{% endblock %}
+
+{% block content %}
+<main class="content" role="main">
+  <article class="post">
+    <header>
+      <h1 class="post-title">Archive: {{ archive_label }}</h1>
+    </header>
+    <section class="post-content">
+      {% for p in posts %}
+      <p class="post-meta">
+        <time datetime="{{ p.meta['date'] }}">{{ p.meta['date'].strftime('%Y-%m-%d') }}</time>
+        &mdash;
+        <a href="{{ p.permanent_link() }}">{{ p.meta['title'] }}</a>
+      </p>
+      {% endfor %}
+    </section>
+  </article>
+</main>
+{% endblock %}

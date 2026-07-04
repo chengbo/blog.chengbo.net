@@ -1,8 +1,9 @@
 {% extends "layout.html" %}
 
 {% block head %}
-<title>{{ config['SITE_TITLE'] }}</title>
-<link rel="canonical" href="{{ config['BASE_URL'] }}">
+<title>{% if page_title is defined %}{{ page_title }}{% else %}{{ config['SITE_TITLE'] }}{% endif %}</title>
+<link rel="canonical" href="{{ canonical_url if canonical_url is defined else config['BASE_URL'] }}">
+{% if noindex is defined and noindex %}<meta name="robots" content="noindex,follow">{% endif %}
 <meta name="description" content="一个理科生憋了半天写出来的没人看的东西"/>
 {% endblock %}
 
@@ -32,7 +33,7 @@
     {% endif %}
   </nav>
   {% endmacro %}
-  {% if pagination is defined %}
+  {% if pagination is defined and pagination.pages > 1 %}
   {{ render_pagination(pagination) }}
   {% endif %}
 </main>

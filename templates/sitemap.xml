@@ -1,23 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for entry in urls %}
   <url>
-     <loc>{{ config['BASE_URL'] }}</loc>
-     <lastmod>{{ posts[0].meta['date'].strftime('%Y-%m-%d') }}</lastmod>
-     <changefreq>monthly</changefreq>
-     <priority>0.8</priority>
-  </url>
-  <url>
-     <loc>{{ config['BASE_URL'] }}/about</loc>
-     <lastmod>2011-06-14</lastmod>
-     <changefreq>yearly</changefreq>
-     <priority>0.3</priority>
-  </url>
-  {% for p in posts %}
-  <url>
-    <loc>{{ config['BASE_URL'] + p.permanent_link() }}</loc>
-    <lastmod>{{ p.meta['date'].strftime('%Y-%m-%d') }}</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <loc>{{ entry.loc }}</loc>
+    {% if entry.lastmod %}<lastmod>{{ entry.lastmod }}</lastmod>{% endif %}
+    <changefreq>{{ entry.changefreq }}</changefreq>
+    <priority>{{ entry.priority }}</priority>
   </url>
   {% endfor %}
 </urlset>

@@ -1,4 +1,4 @@
-# chengbo.github.io
+# blog.chengbo.net
 
 This is my personal blog where I share my thoughts, experiences, and ideas about technology, programming, and personal development. I don't publish new posts very often, but I update the blog from time to time when I have something meaningful to share.
 

@@ -47,7 +47,7 @@ To solve this problem, I asked AI for a better solution. The idea is simple: **d
         }; \
         \
         for branch in $(git for-each-ref --format='%(refname:short)' refs/heads); do \
-            case \" $protected \" in *\\" $branch \\"*) continue ;; esac; \
+            case \" $protected \" in *\" $branch \"*) continue ;; esac; \
             if git merge-base --is-ancestor \"$branch\" \"$base\"; then \
                 git branch -d \"$branch\"; \
                 continue; \
